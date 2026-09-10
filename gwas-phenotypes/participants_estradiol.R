@@ -200,7 +200,10 @@ males$batch_gene <- batch
 males_covar_pheno <- males[which(males$groups=="European"), c("IID","est_binary", "est_lev","Popn_Center", "age", "bmi", "smoke", "PC1", "PC2", "PC3", "PC4", "PC5", "PC6", "PC7", "PC8", "PC9", "PC10", "batch_gene")]
 FID <- males_covar_pheno$IID
 males_covar_pheno <- cbind(FID, males_covar_pheno)
-males_covar_pheno$est_lev[which(males_covar_pheno$est_binary ==0)] <- 175
+males_covar_pheno$est_lev[which(males_covar_pheno$est_binary == 0)] <- 175
+est_lev_tf1 <- RankNorm(males_covar_pheno$est_lev, ties.method = "average")
+est_lev_tf2 <- RankNorm(males_covar_pheno$est_lev, ties.method = "max")
+males_covar_pheno<- cbind(males_covar_pheno, est_lev_tf1, est_lev_tf2)
 write.table(males_covar_pheno, file="males_covar_pheno.tsv", sep="\t", row.names=FALSE, col.names=TRUE, quote=FALSE)
 
 batch <- rep(NA, times=nrow(females_hrt))
@@ -210,7 +213,10 @@ females_hrt$batch_gene <- batch
 hrt_covar_pheno <- females_hrt[which(females_hrt$groups=="European"), c("IID","est_binary", "est_lev", "Popn_Center","age", "bmi", "smoke", "hysterectomy", "oophorectomy", "PC1", "PC2", "PC3", "PC4", "PC5", "PC6", "PC7", "PC8", "PC9", "PC10", "batch_gene")]
 FID <- hrt_covar_pheno$IID
 hrt_covar_pheno <- cbind(FID, hrt_covar_pheno)
-hrt_covar_pheno$est_lev[which(hrt_covar_pheno$est_binary ==0)] <- 175
+hrt_covar_pheno$est_lev[which(hrt_covar_pheno$est_binary == 0)] <- 175
+est_lev_tf1 <- RankNorm(hrt_covar_pheno$est_lev, ties.method = "average")
+est_lev_tf2 <- RankNorm(hrt_covar_pheno$est_lev, ties.method = "max")
+hrt_covar_pheno<- cbind(hrt_covar_pheno, est_lev_tf1, est_lev_tf2)
 write.table(hrt_covar_pheno, file="hrt_covar_pheno.tsv", sep="\t", row.names=FALSE, col.names=TRUE, quote=FALSE)
 
 batch <- rep(NA, times=nrow(post_mp))
@@ -220,7 +226,10 @@ post_mp$batch_gene <- batch
 post_covar_pheno <- post_mp[which(post_mp$groups=="European"), c("IID","est_binary", "est_lev","Popn_Center", "age", "bmi", "smoke", "hysterectomy", "oophorectomy", "PC1", "PC2", "PC3", "PC4", "PC5", "PC6", "PC7", "PC8", "PC9", "PC10", "batch_gene")]
 FID <- post_covar_pheno$IID
 post_covar_pheno <- cbind(FID, post_covar_pheno)
-post_covar_pheno$est_lev[which(post_covar_pheno$est_binary ==0)] <- 175
+post_covar_pheno$est_lev[which(post_covar_pheno$est_binary == 0)] <- 175
+est_lev_tf1 <- RankNorm(post_covar_pheno$est_lev, ties.method = "average")
+est_lev_tf2 <- RankNorm(post_covar_pheno$est_lev, ties.method = "max")
+post_covar_pheno<- cbind(post_covar_pheno, est_lev_tf1, est_lev_tf2)
 write.table(post_covar_pheno, file="post_covar_pheno.tsv", sep="\t", row.names=FALSE, col.names=TRUE, quote=FALSE)
 
 batch <- rep(NA, times=nrow(pre_mp))
@@ -230,7 +239,10 @@ pre_mp$batch_gene <- batch
 pre_covar_pheno <- pre_mp[which(pre_mp$groups=="European"), c("IID","est_binary", "est_lev","Popn_Center", "age", "bmi", "smoke", "pHighEst", "PC1", "PC2", "PC3", "PC4", "PC5", "PC6", "PC7", "PC8", "PC9", "PC10", "batch_gene")] 
 FID <- pre_covar_pheno$IID
 pre_covar_pheno <- cbind(FID, pre_covar_pheno)
-pre_covar_pheno$est_lev[which(pre_covar_pheno$est_binary ==0)] <- 175
+pre_covar_pheno$est_lev[which(pre_covar_pheno$est_binary == 0)] <- 175
+est_lev_tf1 <- RankNorm(pre_covar_pheno$est_lev, ties.method = "average")
+est_lev_tf2 <- RankNorm(pre_covar_pheno$est_lev, ties.method = "max")
+pre_covar_pheno<- cbind(pre_covar_pheno, est_lev_tf1, est_lev_tf2)
 write.table(pre_covar_pheno, file="pre_covar_pheno.tsv", sep="\t", row.names=FALSE, col.names=TRUE, quote=FALSE)
 
 batch <- rep(NA, times=nrow(peri_mp))
@@ -240,7 +252,10 @@ peri_mp$batch_gene <- batch
 peri_covar_pheno <- peri_mp[which(peri_mp$groups=="European"), c("IID","est_binary", "est_lev","Popn_Center", "age", "bmi", "smoke", "hysterectomy", "using_OC","PC1", "PC2", "PC3", "PC4", "PC5", "PC6", "PC7", "PC8", "PC9", "PC10", "batch_gene")] 
 FID <- peri_covar_pheno$IID
 peri_covar_pheno <- cbind(FID, peri_covar_pheno)
-peri_covar_pheno$est_lev[which(peri_covar_pheno$est_binary ==0)] <- 175
+peri_covar_pheno$est_lev[which(peri_covar_pheno$est_binary == 0)] <- 175
+est_lev_tf1 <- RankNorm(peri_covar_pheno$est_lev, ties.method = "average")
+est_lev_tf2 <- RankNorm(peri_covar_pheno$est_lev, ties.method = "max")
+peri_covar_pheno<- cbind(peri_covar_pheno, est_lev_tf1, est_lev_tf2)
 write.table(peri_covar_pheno, file="peri_covar_pheno.tsv", sep="\t", row.names=FALSE, col.names=TRUE, quote=FALSE)
 
 # the headerless files with FID, IID, missingness, sex
