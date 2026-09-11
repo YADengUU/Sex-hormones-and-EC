@@ -6,7 +6,7 @@
 # function to extract genotype information (chromosome, SNP ID, reference allele) based on SNP ID
 # extract information from the summary statistics to make the textfiles for sequencing data extraction by PLINK
 # gwas_sumstats: the GWAS summary statistics file path
-# id_candidates: list of combined SNP IDs extracted from COJO
+# id_candidates: list of combined SNP IDs
 # CHR_colname: the column name for chromosome number; POS_colname: ... for position number; SNP_colname: ... for SNP ID
 # EFF_colname: ... for effect (tested) allele; OTHER_colname: ... for the other (untested) allele; AF_colname: ... for the alelle frequency of the tested allele
 # outputs: extracted_info contains all information; to_export only contains the chromosome number, id, and reference allele
@@ -124,7 +124,7 @@ info_e2_premp <- extract_genetic_info(
   EFF_colname = "Allele2", OTHER_colname = "Allele1", AF_colname = "AF_Allele2"
 )
 colnames(info_e2_premp$extracted_info) <- c("CHR", "POS", "SNP", "Tested_Allele", "Other_allele", "EAF")
-info_e2_premp$extracted_info$N <- 133763
+info_e2_premp$extracted_info$N <- 128689 # the sample size for non-related individuals
 write.table(info_e2_premp$to_export, file = paste0("candidates_e2_premp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 write.table(info_e2_premp$extracted_info, file = paste0("candidates_info_e2_premp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 rm(premp_result)
@@ -139,7 +139,7 @@ info_e2_perimp <- extract_genetic_info(
   EFF_colname = "Allele2", OTHER_colname = "Allele1", AF_colname = "AF_Allele2"
 )
 colnames(info_e2_perimp$extracted_info) <- c("CHR", "POS", "SNP", "Tested_Allele", "Other_allele", "EAF")
-info_e2_perimp$extracted_info$N <- 33462
+info_e2_perimp$extracted_info$N <- 32208
 write.table(info_e2_perimp$to_export, file = paste0("candidates_e2_perimp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 write.table(info_e2_perimp$extracted_info, file = paste0("candidates_info_e2_perimp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 rm(perimp_result)
@@ -154,7 +154,7 @@ info_e2_premp <- extract_genetic_info(
   EFF_colname = "Allele2", OTHER_colname = "Allele1", AF_colname = "AF_Allele2"
 )
 colnames(info_e2_premp$extracted_info) <- c("CHR", "POS", "SNP", "Tested_Allele", "Other_allele", "EAF")
-info_e2_premp$extracted_info$N <- 35188
+info_e2_premp$extracted_info$N <- 33913
 write.table(info_e2_premp$to_export, file = paste0("candidates_e2_premp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 write.table(info_e2_premp$extracted_info, file = paste0("candidates_info_e2_premp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 rm(premp_result)
@@ -169,7 +169,7 @@ info_e2_hrt <- extract_genetic_info(
   EFF_colname = "Allele2", OTHER_colname = "Allele1", AF_colname = "AF_Allele2"
 )
 colnames(info_e2_hrt$extracted_info) <- c("CHR", "POS", "SNP", "Tested_Allele", "Other_allele", "EAF")
-info_e2_hrt$extracted_info$N <- 14750
+info_e2_hrt$extracted_info$N <- 14198
 write.table(info_e2_hrt$to_export, file = paste0("candidates_e2_hrt.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 write.table(info_e2_hrt$extracted_info, file = paste0("candidates_info_e2_hrt.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 rm(hrt_result)
@@ -185,7 +185,7 @@ info_testo_premp <- extract_genetic_info(
   EFF_colname = "Allele2", OTHER_colname = "Allele1", AF_colname = "AF_Allele2"
 )
 colnames(info_testo_premp$extracted_info) <- c("CHR", "POS", "SNP", "Tested_Allele", "Other_allele", "EAF")
-info_testo_premp$extracted_info$N <- 142293
+info_testo_premp$extracted_info$N <- 136905
 write.table(info_testo_premp$to_export, file = paste0("candidates_testo_premp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 write.table(info_testo_premp$extracted_info, file = paste0("candidates_info_testo_premp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 rm(premp_result)
@@ -200,7 +200,7 @@ info_testo_perimp <- extract_genetic_info(
   EFF_colname = "Allele2", OTHER_colname = "Allele1", AF_colname = "AF_Allele2"
 )
 colnames(info_testo_perimp$extracted_info) <- c("CHR", "POS", "SNP", "Tested_Allele", "Other_allele", "EAF")
-info_testo_perimp$extracted_info$N <- 35611
+info_testo_perimp$extracted_info$N <- 34278
 write.table(info_testo_perimp$to_export, file = paste0("candidates_testo_perimp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 write.table(info_testo_perimp$extracted_info, file = paste0("candidates_info_testo_perimp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 rm(perimp_result)
@@ -215,7 +215,7 @@ info_testo_premp <- extract_genetic_info(
   EFF_colname = "Allele2", OTHER_colname = "Allele1", AF_colname = "AF_Allele2"
 )
 colnames(info_testo_premp$extracted_info) <- c("CHR", "POS", "SNP", "Tested_Allele", "Other_allele", "EAF")
-info_testo_premp$extracted_info$N <- 37488
+info_testo_premp$extracted_info$N <-36119
 write.table(info_testo_premp$to_export, file = paste0("candidates_testo_premp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 write.table(info_testo_premp$extracted_info, file = paste0("candidates_info_testo_premp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 rm(premp_result)
@@ -230,7 +230,7 @@ info_testo_hrt <- extract_genetic_info(
   EFF_colname = "Allele2", OTHER_colname = "Allele1", AF_colname = "AF_Allele2"
 )
 colnames(info_testo_hrt$extracted_info) <- c("CHR", "POS", "SNP", "Tested_Allele", "Other_allele", "EAF")
-info_testo_hrt$extracted_info$N <- 15714
+info_testo_hrt$extracted_info$N <- 14925
 write.table(info_testo_hrt$to_export, file = paste0("candidates_testo_hrt.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 write.table(info_testo_hrt$extracted_info, file = paste0("candidates_info_testo_hrt.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 rm(hrt_result)
@@ -246,7 +246,7 @@ info_shbg_premp <- extract_genetic_info(
   EFF_colname = "Allele2", OTHER_colname = "Allele1", AF_colname = "AF_Allele2"
 )
 colnames(info_shbg_premp$extracted_info) <- c("CHR", "POS", "SNP", "Tested_Allele", "Other_allele", "EAF")
-info_shbg_premp$extracted_info$N <- 129570
+info_shbg_premp$extracted_info$N <- 129570 # the actual sample size in GWAS
 write.table(info_shbg_premp$to_export, file = paste0("candidates_shbg_premp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 write.table(info_shbg_premp$extracted_info, file = paste0("candidates_info_shbg_premp.txt"), row.names = FALSE, sep = "\t", quote = FALSE, col.names = TRUE)
 rm(premp_result)
