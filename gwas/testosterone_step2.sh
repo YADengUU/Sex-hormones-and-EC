@@ -1,112 +1,117 @@
-# SAIGE step 2 for testosterone
-# ${SLURM_ARRAY_TASK_ID} refers to the chromosome number being tested, as the jobs were submit with slurm array
-
-container="saige_1.4.2.sif"
+# linear
 # postmenopausal
 # autosomes
+container="saige_1.4.2.sif"
 chr=${SLURM_ARRAY_TASK_ID}
 singularity run $container step2_SPAtests.R \
   --bedFile /UKBB_IMP_DOSAGE_V3_bim_bed/chr${chr}.bed \
   --bimFile /UKBB_IMP_DOSAGE_V3_bim_bed/chr${chr}.dedup.bim \
-  --famFile /UKBB_IMP_DOSAGE_V3_bim_bed/ukb41143.fam \
+  --famFile /UKBB_IMP_DOSAGE_V3/ukb41143.fam \
+  --AlleleOrder ref-first \
   --minMAF 0.01 \
   --chrom ${chr} \
-  --GMMATmodelFile /TESTOSTERONE/postmp_null_model.rda \
-  --varianceRatioFile /TESTOSTERONE/postmp_null_model.varianceRatio.txt \
-  --SAIGEOutputFile /TESTOSTERONE/postmp_chr${chr}.txt \
+  --GMMATmodelFile TESTOSTERONE/postmp_null_model_linear.rda \
+  --varianceRatioFile TESTOSTERONE/postmp_null_model_linear.varianceRatio.txt \
+  --SAIGEOutputFile TESTOSTERONE/postmp_chr${chr}_linear.txt \
   --LOCO TRUE
 
-# x chromosome
-headerless="/UKBB_IMP_BGEN/ukb41143_imp_chrX_v3_s486617.sample"
+# X-chrom
+container="saige_1.4.2.sif"
 singularity run $container step2_SPAtests.R \
   --bgenFile /UKBB_IMP_BGEN/ukb_imp_chrX_v3.bgen \
   --bgenFileIndex /UKBB_IMP_BGEN/ukb_imp_chrX_v3.bgen.bgi \
+  --sampleFile TESTOSTERONE/chrX_sampleids.txt \
+  --AlleleOrder ref-first \
   --minMAF 0.01 \
   --chrom X \
-  --AlleleOrder ref-first \
-  --sampleFile $headerless \
-  --GMMATmodelFile /TESTOSTERONE/postmp_null_model.rda \
-  --varianceRatioFile /TESTOSTERONE/postmp_null_model.varianceRatio.txt \
-  --SAIGEOutputFile /TESTOSTERONE/postmp_chrX.txt
+  --GMMATmodelFile "TESTOSTERONE/postmp_null_model_linear.rda" \
+  --varianceRatioFile "TESTOSTERONE/postmp_null_model_linear.varianceRatio.txt" \
+  --SAIGEOutputFile "TESTOSTERONE/postmp_chrX_linear.txt" \
+  --LOCO FALSE
 
 # perimenopausal
-# autosomes
+# autosome
+container="saige_1.4.2.sif"
 chr=${SLURM_ARRAY_TASK_ID}
 singularity run $container step2_SPAtests.R \
   --bedFile /UKBB_IMP_DOSAGE_V3_bim_bed/chr${chr}.bed \
   --bimFile /UKBB_IMP_DOSAGE_V3_bim_bed/chr${chr}.dedup.bim \
-  --famFile /UKBB_IMP_DOSAGE_V3_bim_bed/ukb41143.fam \
+  --famFile /UKBB_IMP_DOSAGE_V3/ukb41143.fam \
+  --AlleleOrder ref-first \
   --minMAF 0.01 \
   --chrom ${chr} \
-  --GMMATmodelFile /TESTOSTERONE/perimp_null_model.rda \
-  --varianceRatioFile /TESTOSTERONE/perimp_null_model.varianceRatio.txt \
-  --SAIGEOutputFile /TESTOSTERONE/perimp_chr${chr}.txt \
+  --GMMATmodelFile TESTOSTERONE/perimp_null_model_linear.rda \
+  --varianceRatioFile TESTOSTERONE/perimp_null_model_linear.varianceRatio.txt \
+  --SAIGEOutputFile TESTOSTERONE/perimp_chr${chr}.txt \
   --LOCO TRUE
 
-# x chromosome
-headerless="/UKBB_IMP_BGEN/ukb41143_imp_chrX_v3_s486617.sample"
+# x-chrom
+container="saige_1.4.2.sif"
 singularity run $container step2_SPAtests.R \
   --bgenFile /UKBB_IMP_BGEN/ukb_imp_chrX_v3.bgen \
   --bgenFileIndex /UKBB_IMP_BGEN/ukb_imp_chrX_v3.bgen.bgi \
   --minMAF 0.01 \
   --chrom X \
   --AlleleOrder ref-first \
-  --sampleFile $headerless \
-  --GMMATmodelFile /TESTOSTERONE/perimp_null_model.rda \
-  --varianceRatioFile /TESTOSTERONE/perimp_null_model.varianceRatio.txt \
-  --SAIGEOutputFile /TESTOSTERONE/perimp_chrX.txt
+  --sampleFile  TESTOSTERONE/chrX_sampleids.txt \
+  --GMMATmodelFile TESTOSTERONE/perimp_null_model_linear.rda \
+  --varianceRatioFile TESTOSTERONE/perimp_null_model_linear.varianceRatio.txt \
+  --SAIGEOutputFile TESTOSTERONE/perimp_chrX.txt
 
 # premenopausal
 # autosomes
+container="saige_1.4.2.sif"
 chr=${SLURM_ARRAY_TASK_ID}
 singularity run $container step2_SPAtests.R \
   --bedFile /UKBB_IMP_DOSAGE_V3_bim_bed/chr${chr}.bed \
   --bimFile /UKBB_IMP_DOSAGE_V3_bim_bed/chr${chr}.dedup.bim \
-  --famFile /UKBB_IMP_DOSAGE_V3_bim_bed/ukb41143.fam \
+  --famFile /UKBB_IMP_DOSAGE_V3/ukb41143.fam \
+  --AlleleOrder ref-first \
   --minMAF 0.01 \
   --chrom ${chr} \
-  --GMMATmodelFile /TESTOSTERONE/premp_null_model.rda \
-  --varianceRatioFile /TESTOSTERONE/premp_null_model.varianceRatio.txt \
-  --SAIGEOutputFile /TESTOSTERONE/premp_chr${chr}.txt \
+  --GMMATmodelFile TESTOSTERONE/premp_null_model_linear.rda \
+  --varianceRatioFile TESTOSTERONE/premp_null_model_linear.varianceRatio.txt \
+  --SAIGEOutputFile TESTOSTERONE/premp_chr${chr}.txt \
   --LOCO TRUE
 
-# x chromosome
-headerless="/UKBB_IMP_BGEN/ukb41143_imp_chrX_v3_s486617.sample"
+# x-chrom
+container="saige_1.4.2.sif"
 singularity run $container step2_SPAtests.R \
   --bgenFile /UKBB_IMP_BGEN/ukb_imp_chrX_v3.bgen \
   --bgenFileIndex /UKBB_IMP_BGEN/ukb_imp_chrX_v3.bgen.bgi \
   --minMAF 0.01 \
   --chrom X \
   --AlleleOrder ref-first \
-  --sampleFile $headerless \
-  --GMMATmodelFile /TESTOSTERONE/premp_null_model.rda \
-  --varianceRatioFile /TESTOSTERONE/premp_null_model.varianceRatio.txt \
-  --SAIGEOutputFile /TESTOSTERONE/premp_chrX.txt
+  --sampleFile  TESTOSTERONE/chrX_sampleids.txt \
+  --GMMATmodelFile TESTOSTERONE/premp_null_model_linear.rda \
+  --varianceRatioFile TESTOSTERONE/premp_null_model_linear.varianceRatio.txt \
+  --SAIGEOutputFile TESTOSTERONE/premp_chrX.txt
 
-# hrt
-# autosomes
+# HRT
+# autosome
+container="saige_1.4.2.sif"
 chr=${SLURM_ARRAY_TASK_ID}
 singularity run $container step2_SPAtests.R \
   --bedFile /UKBB_IMP_DOSAGE_V3_bim_bed/chr${chr}.bed \
   --bimFile /UKBB_IMP_DOSAGE_V3_bim_bed/chr${chr}.dedup.bim \
   --famFile /UKBB_IMP_DOSAGE_V3_bim_bed/ukb41143.fam \
+  --AlleleOrder ref-first \
   --minMAF 0.01 \
   --chrom ${chr} \
-  --GMMATmodelFile /TESTOSTERONE/hrt_null_model.rda \
-  --varianceRatioFile /TESTOSTERONE/hrt_null_model.varianceRatio.txt \
-  --SAIGEOutputFile /TESTOSTERONE/hrt_chr${chr}.txt \
+  --GMMATmodelFile TESTOSTERONE/hrt_null_model.rda \
+  --varianceRatioFile TESTOSTERONE/hrt_null_model.varianceRatio.txt \
+  --SAIGEOutputFile TESTOSTERONE/hrt_chr${chr}.txt \
   --LOCO TRUE
 
-# x chromosome
-headerless="/UKBB_IMP_BGEN/ukb41143_imp_chrX_v3_s486617.sample"
+# x-chrom
+container="saige_1.4.2.sif"
 singularity run $container step2_SPAtests.R \
   --bgenFile /UKBB_IMP_BGEN/ukb_imp_chrX_v3.bgen \
   --bgenFileIndex /UKBB_IMP_BGEN/ukb_imp_chrX_v3.bgen.bgi \
   --minMAF 0.01 \
   --chrom X \
   --AlleleOrder ref-first \
-  --sampleFile $headerless \
-  --GMMATmodelFile /TESTOSTERONE/hrt_null_model.rda \
-  --varianceRatioFile /TESTOSTERONE/hrt_null_model.varianceRatio.txt \
-  --SAIGEOutputFile /TESTOSTERONE/hrt_chrX.txt
-
+  --sampleFile  TESTOSTERONE/chrX_sampleids.txt \
+  --GMMATmodelFile TESTOSTERONE/hrt_null_model.rda \
+  --varianceRatioFile TESTOSTERONE/hrt_null_model.varianceRatio.txt \
+  --SAIGEOutputFile TESTOSTERONE/hrt_chrX.txt
