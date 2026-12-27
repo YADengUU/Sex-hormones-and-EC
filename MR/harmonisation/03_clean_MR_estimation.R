@@ -16,7 +16,7 @@ root <- Sys.getenv("EC_MR_ROOT", unset = ".")
 harmonisation_dir <- NULL
 
 # Multivariable sensitivity methods. Median is computationally intensive;
-# set TRUE and raise iterations to 10000 for your final sensitivity run.
+# set TRUE and raise iterations to 10000 for final sensitivity run.
 RUN_MV_EGGER <- TRUE
 RUN_MV_LASSO <- TRUE
 RUN_MV_MEDIAN <- FALSE
