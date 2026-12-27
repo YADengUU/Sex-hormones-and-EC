@@ -8,7 +8,7 @@ for chr in {1..22}; do plink2 \
   --bed /UKBB_IMP_DOSAGE_V3_bim_bed/chr$chr.bed \
   --fam /UKBB_IMP_DOSAGE_V3/ukb41143.fam \
   --bim /UKBB_IMP_DOSAGE_V3_bim_bed/chr$chr.dedup.bim \
-  --clump postmp_chr${chr}.txt \
+  --clump postmp_chr${chr}_linear.txt \
   --clump-r2 0.0001 \
   --clump-kb 5000 \
   --clump-p1 5e-8 \
@@ -78,7 +78,7 @@ for chr in {1..22}; do plink2 \
   --bed /UKBB_IMP_DOSAGE_V3_bim_bed/chr$chr.bed \
   --fam /UKBB_IMP_DOSAGE_V3/ukb41143.fam \
   --bim /UKBB_IMP_DOSAGE_V3_bim_bed/chr$chr.dedup.bim \
-  --clump /TESTOSTERONE/postmp_chr${chr}.txt \
+  --clump /TESTOSTERONE/postmp_chr${chr}_linear.txt \
   --clump-r2 0.0001 \
   --clump-kb 5000 \
   --clump-p1 5e-8 \
